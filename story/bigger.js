@@ -131,7 +131,7 @@ Story.start({
      Who.panel(ctx,'Three rulers',[['💵','money coming in'],['📦','sales vs. GDP'],['⚖️','value added vs. GDP'],['🔢','top 50: how many firms?']],['Católica Lisbon (2026); IMF;','UNCTAD.']);}},
 
   {rail:'Ruler 1',title:'Ruler 1: money coming in',live:true,
-   text(S){return 'A June 2026 study ranked governments by the <b>money they collect</b> and companies by the <b>money they take in</b>. Red tiles are companies. <b>26 of the top 50</b> are companies, and 67 of the top 100. Walmart (#13) takes in more than Australia’s government (#15). <b>Tap any tile</b> to see it.'+(S.v.sel?' <br><b>'+S.v.sel+'</b>.':'');},
+   text(S){return 'A June 2026 study from a business school in Lisbon, Portugal, ranked governments by the <b>money they collect</b> (mostly taxes) and companies by the <b>money they take in</b>. Red tiles are companies. <b>26 of the top 50</b> are companies, and 67 of the top 100. Walmart (#13) takes in more than Australia’s government (#15). <b>Tap any tile</b> to see it.'+(S.v.sel?' <br><b>'+S.v.sel+'</b>.':'');},
    alt:'This ruler answers one question well: who has more money passing through their hands in a year? A government’s revenue is mostly taxes; a company’s is mostly sales.',
    todo:[{t:'Tap a company and a country',ok:S=>S.v.selF&&S.v.selC}],
    enter(S){S.v.sel=null;S.v.selF=S.v.selC=0;},
@@ -140,7 +140,7 @@ Story.start({
      Who.panel(ctx,'Ruler 1',[['💵','company revenue'],['🏛️','vs. government revenue'],['🔴','top 50: 26 companies'],['🔴','top 100: 67 companies'],['📜','2016 version: 69 of 100']],['Martins, Católica Lisbon (2026);','Global Justice Now (2016).']);}},
 
   {rail:'Ruler 2',title:'Ruler 2: the viral one',live:true,
-   text(S){const n=count('gdp');return 'Now compare company <b>sales</b> to each country’s whole economy, its <b>GDP</b>. Countries move up, because GDP is much bigger than what a government collects. Still <b>'+n+' companies</b> make the top 50, and Walmart ($681 billion) beats Norway ($530 billion). That is where the viral claim comes from. But is it a fair race?';},
+   text(S){const n=count('gdp');return 'Now compare company <b>sales</b> to each country’s whole economy, its <b>GDP</b> (gross domestic product: the value of everything its people and businesses produce in a year). Countries move up, because GDP is much bigger than what a government collects. Still <b>'+n+' companies</b> make the top 50, and Walmart ($681 billion) beats Norway ($530 billion). That is where the viral claim comes from. But is it a fair race?';},
    alt:'GDP is everything a country produces in a year: every haircut, harvest and app. Sales are what one company sells. The next step shows why those two are not the same kind of number.',
    todo:[{t:'Find Walmart and Norway',ok:S=>S.v.selW&&S.v.selN}],
    enter(S){S.v.sel=null;S.v.selW=S.v.selN=0;},
@@ -150,7 +150,7 @@ Story.start({
 
   {rail:'Double counting',title:'Why sales count things twice',live:true,
    text(S){const n=S.v.links;return n<4?'Follow one T-shirt. Each business <b>buys</b> from the one before and <b>sells</b> for more. Tap <b>Next business</b>.':
-     'Add every sale and you get <b>$36</b> for a $20 shirt: the cotton was counted 4 times. GDP counts only what each business <b>adds</b> (green), so the shirt adds <b>$20</b>. A company’s sales include everything it bought from others. UNCTAD called comparing sales to GDP “conceptually flawed.”';},
+     'Add every sale and you get <b>$36</b> for a $20 shirt: the cotton was counted 4 times. GDP counts only what each business <b>adds</b> (green), so the shirt adds <b>$20</b>. A company’s sales include everything it bought from others. UNCTAD, the United Nations agency that studies trade and development, called comparing sales to GDP “conceptually flawed.”';},
    alt:'Value added = what you sell for − what you bought from other businesses. It is mostly the wages you paid and the profit you kept.',
    ui:[{type:'button',label:'➡️ Next business',pulse:true,act(S){S.v.links=Math.min(4,S.v.links+1);},show:S=>S.v.links<4}],
    todo:[{t:'Follow the shirt to the store',ok:S=>S.v.links>=4}],
@@ -161,7 +161,7 @@ Story.start({
 
   {rail:'Ruler 3',title:'Ruler 3: a fair match',live:true,
    text(S){const sh=S.v.sh/100,n=count('va',sh),L=rank('va',sh),last=L[49].v,need=Math.round(last/681*100);
-     return 'Turn each company’s sales into <b>value added</b>. Exxon’s value added in 2000 was <b>30%</b> of its sales (UNCTAD). At '+S.v.sh+'% for every company, <b>'+n+' companies</b> make the top 50. '+(n?'':'To enter, Walmart would need to keep about <b>'+need+'%</b> of every sale. Slide until a red tile appears.')+' UNCTAD’s own 2000 ranking found 29 companies in the top <b>100</b>.';},
+     return 'Turn each company’s sales into <b>value added</b>. The oil company Exxon (now ExxonMobil) had value added in 2000 of <b>30%</b> of its sales (UNCTAD). At '+S.v.sh+'% for every company, <b>'+n+' companies</b> make the top 50. '+(n?'':'To enter, Walmart would need to keep about <b>'+need+'%</b> of every sale. Slide until a red tile appears.')+' UNCTAD’s own 2000 ranking found 29 companies in the top <b>100</b>.';},
    alt:'Imagine shrinking every company tile to its fair size. The biggest companies are still bigger than many countries, just not the top 50.',
    ui:[{type:'range',key:'sh',min:10,max:80,step:1,val:30,label:'Value added as a share of sales',fmt:v=>v+'%',stops:[{v:20,l:'20% (thin)'},{v:30,l:'30% (Exxon, 2000)'},{v:60,l:'60%'}],on(S,v){S.v.shSeen=1;}}],
    todo:[{t:'Find the share where a company enters',ok:S=>count('va',S.v.sh/100)>0}],

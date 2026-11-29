@@ -151,7 +151,7 @@ Story.start({
      Who.panel(ctx,'Ecuador',[['🏔️','Quito: RJ immersion'],['🌳','oil fields in the Amazon'],['🛢️','oil since 1972'],['⚖️','in court since 1993'],['💵','GDP: $130 billion']],['IMF (2025); Fortune Global','500 (2025).']);}},
 
   {rail:'Check the storyteller',title:'Check the storyteller',live:true,
-   text(S){const n=Object.keys(S.v.put).length,ok=CL.filter((c,i)=>S.v.put[i]===c.b).length;return n<5?'John Perkins’s best-seller says he helped steer poor countries like Ecuador into debt. Some of it can be checked; some cannot. <b>Sort his claims.</b>':
+   text(S){const n=Object.keys(S.v.put).length,ok=CL.filter((c,i)=>S.v.put[i]===c.b).length;return n<5?'<b>Who is John Perkins?</b> An American economist who, in the 1970s, worked for a Boston engineering firm that planned power plants and other big projects in poorer countries, often paid for with international loans. In 2004 he published a best-seller, <i>Confessions of an Economic Hit Man</i>, saying his real job was to push countries like Ecuador into debt so they would do what U.S. companies and leaders wanted. It is still widely shared online. Some of it can be checked; some cannot. <b>Tap a claim, then tap the box where it belongs.</b>':
      '<b>'+ok+' of 5</b> in the right box. A memoir can be true in parts and unproven in others. Test it like any source: what can someone else confirm? The next step looks at what <b>is</b> on the record in Ecuador’s Amazon.';},
    alt:'“Matches the record” means other sources confirm it. “His word only” means only he says so. “Unresolved” means people have looked and the answer is still not known.',
    todo:[{t:'Sort all 5 claims',ok:S=>Object.keys(S.v.put).length>=5}],
@@ -163,7 +163,7 @@ Story.start({
 
   {rail:'The Amazon',title:'What happened in the Amazon',live:true,
    text(S){const y=S.v.yr;return S.v.insp?'Texaco reported <b>333</b> waste pits. Satellite images in the court inspection showed <b>990</b> (black + red). Ecuador’s environment ministry lists <b>1,107</b> waste sites tied to Texaco. Petroecuador kept drilling the same fields after 1990, and says it cleaned up 1,127 contamination sources in 2013–2022.':
-     'Slide through the years. The state company owned most of the project from 1976, but <b>Texaco ran the wells</b> until 1990. Oily wastewater went into unlined pits in the forest. '+(y>=1992?'<b>Now show what the court images found.</b>':'');},
+     'Slide through the years. Ecuador’s state oil company (now Petroecuador) owned most of the project from 1976, but <b>Texaco ran the wells</b> until 1990. Oily wastewater went into unlined pits in the forest. '+(y>=1992?'<b>Now show what the court images found.</b>':'');},
    alt:'An unlined pit is a hole dug in the dirt and filled with oily water. In heavy rain it overflows into streams people use for drinking and bathing.',
    ui:[{type:'range',key:'yr',min:1964,max:2025,step:1,val:1964,label:'Year',fmt:v=>v,stops:[{v:1976,l:'1976'},{v:1990,l:'1990'},{v:1992,l:'1992'}]},
        {type:'button',label:'🛰️ Show the court images',act(S){S.v.insp=1;},show:S=>S.v.yr>=1992&&!S.v.insp}],
@@ -183,7 +183,7 @@ Story.start({
      Who.panel(ctx,'The money',[['💵','2011: $19 billion'],['✂️','2013: $9.5 billion'],['❌','2018: fraud ruling'],['🇪🇨','2025: Ecuador pays $220 M'],['🏡','residents: $0 so far']],['PCA Case 2009-23; IISD (2026);','Law360.']);}},
 
   {rail:'The pattern',title:'The bigger pattern: investor–state cases',live:true,
-   text(S){return S.v.den==='all'?'Treaties let foreign companies take a country to an international tribunal. Of all <b>finished</b> cases, about <b>40 of 100</b> went the country’s way. Now switch the denominator.':
+   text(S){return S.v.den==='all'?'Many countries sign <b>investment treaties</b>: promises to treat foreign companies fairly. They let a foreign company take a country to an international <b>tribunal</b> (a panel of arbitrators, not a national court) instead of the country’s own courts. Of all <b>finished</b> cases, about <b>40 of 100</b> went the country’s way. Now switch the denominator.':
      'Of cases decided <b>on the facts</b>, investors won <b>58 of 100</b>. Both are true; they count different groups. Ecuador lost $1.77 billion to Occidental Petroleum in 2012 (cut to about $1 billion) after cancelling its contract and taking its oil field. Countries say the threat of cases scares them off new rules; investors say treaties protect them when courts are not fair.';},
    alt:'If a team wins 3 of 10 games but 3 of 4 games that went to overtime, both numbers are true. Which one you report depends on which story you want to tell, so always say which group you counted.',
    ui:[{type:'seg',key:'den',val:'all',label:'Count out of',opts:[{v:'all',l:'All finished cases'},{v:'merits',l:'Cases decided on the facts'}],on(S,v){S.v.denSeen[v]=1;}}],
@@ -194,7 +194,7 @@ Story.start({
 
   {rail:'Bargaining well',title:'A small country that bargained well',live:true,
    links:[{t:'UNCTAD Investment Dispute Settlement Navigator',u:'https://investmentpolicy.unctad.org/investment-dispute-settlement',d:'every known case'},{t:'IISD: Chevron to collect over $200 million',u:'https://www.iisd.org/itn/2026/04/21/chevron-collect-over-usd-200-million-decade-old-arbitration-ben-hefter/',d:'the 2025 award explained'},{t:'Mongabay: abandoned oil mess in Ecuador’s Amazon',u:'https://news.mongabay.com/2023/11/abandoned-oil-mess-still-plagues-communities-in-the-ecuadorian-amazon/',d:'what residents live with now'},{t:'Extractive Industries Transparency Initiative',u:'https://eiti.org/',d:'countries publishing what companies pay'}],
-   text(S){return 'Botswana owns <b>half</b> of its diamond-mining company, so it shares in the profit and sits at the table for every big decision. In its 2025 deal it won a growing share of the stones to sell itself. <b>Slide the years.</b> Pope Paul VI wrote in 1967 that trade between rich and poor partners is fair only when it serves justice, not just whoever is stronger (<i>Populorum Progressio</i>).';},
+   text(S){return 'Botswana, in southern Africa, owns <b>half</b> of its diamond-mining company, Debswana; the other half belongs to De Beers, the world’s best-known diamond company. So Botswana shares in the profit and sits at the table for every big decision. In its 2025 deal it won a growing share of the stones to sell itself. <b>Slide the years.</b> Pope Paul VI wrote in 1967, as many former colonies were becoming independent nations, that trade between rich and poor partners is fair only when it serves justice, not just whoever is stronger (<i>Populorum Progressio</i>, “On the Development of Peoples”).';},
    alt:'A small country’s best bargaining chip is something the company cannot get anywhere else, like Botswana’s diamonds. Owning half the company means it shares the profit, not just the tax.',
    ui:[{type:'range',key:'by',min:2024,max:2039,step:1,val:2024,label:'Year',fmt:v=>v,stops:[{v:2025,l:'2025 deal'},{v:2030,l:'2030'},{v:2035,l:'2035'}]}],
    todo:[{t:'Slide past 2035',ok:S=>S.v.by>=2035}],
