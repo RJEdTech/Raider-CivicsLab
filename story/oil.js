@@ -44,7 +44,7 @@ function drawSizes(ctx,S){bg(ctx,'#f3f6f2');const fair=S.v&&S.v.fair;txt(ctx,'Ch
 
 /* ---------- step 2: sort the storyteller's claims ---------- */
 const BINS=[{k:'rec',l:'Matches the record',c:C.green},{k:'word',l:'His word only',c:C.gold},{k:'open',l:'Unresolved',c:C.blue}];
-const CL=[{t:'Perkins worked as an economist for the Boston engineering firm Chas. T. Main.',b:'rec',why:'Reviewers, even harsh ones, accept that he worked there in the 1970s.'},
+const CL=[{t:'Perkins worked as an economist for the Boston engineering firm Chas. T. Main.',b:'rec',why:'Former colleagues dispute many of his claims, but not that he worked there in the 1970s.'},
  {t:'A secret recruiter trained him to be an “economic hit man.”',b:'word',why:'Only Perkins tells this. Critics say much of the book is false or unverified.'},
  {t:'Ecuador’s president Jaime Roldós died in a plane crash in May 1981.',b:'rec',why:'Well documented, including a CIA daily report the next day.'},
  {t:'The crash that killed Roldós was a CIA assassination.',b:'open',why:'The official inquiry called it an accident. Ecuador reopened the case; no public proof either way.'},
